@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Analyzer Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <img src="{{ url_for('static', filename='image/ganers_logo.png') }}" alt="GANERS Logo">
+
+            <div>
+
+                <h2>GANERS</h2>
+
+                <p>GANERS
+                    AI Interview Analyzer</p>
+
+            </div>
+
+        </div>
+
+        <ul>
+
+            <li class="active">
+
+                <i class="fa-solid fa-house"></i>
+
+                Dashboard
+
+            </li>
+
+            <li>
+
+                <i class="fa-solid fa-file-lines"></i>
+
+                Resume Analysis
+
+            </li>
+
+            <li>
+
+                <i class="fa-solid fa-microphone"></i>
+
+                Audio Analysis
+
+            </li>
+
+            <li>
+
+                <i class="fa-solid fa-video"></i>
+
+                Video Analysis
+
+            </li>
+
+            <li>
+
+                <i class="fa-solid fa-clock"></i>
+
+                History
+
+            </li>
+
+            <li>
+
+                <i class="fa-solid fa-gear"></i>
+
+                Settings
+
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main -->
+
+    <main class="content">
+
+        <!-- Navbar -->
+
+        <div class="topbar">
+
+            <button class="upgrade">
+
+                <i class="fa-solid fa-crown"></i>
+
+                Upgrade
+
+            </button>
+
+            <div class="profile">
+
+                <div class="avatar">
+
+                    BT
+
+                </div>
+
+                <span>Badal Tomar</span>
+
+            </div>
+
+        </div>
+
+        <!-- Hero -->
+         
+
+        <section class="hero">
+
+            <div>
+
+                <h1>
+
+                    AI Interview Analyzer Platform
+
+                </h1>
+
+                <p>
+
+                    AI-powered Resume Screening, ATS Analysis & Interview Preparation
+                </p>
+
+            </div>
+
+            <div class="powered">
+
+                Powered by GANERS
+            </div>
+
+        </section>
+
+        <!-- Cards -->
+
+        <section class="cards">
+
+            <div class="card resume">
+
+                <i class="fa-solid fa-file-lines"></i>
+
+                <h3>Resume Analysis</h3>
+
+                <p>Get ATS Score & Resume Feedback</p>
+
+            </div>
+
+            <div class="card audio">
+
+                <i class="fa-solid fa-microphone"></i>
+
+                <h3>Audio Analysis</h3>
+
+                <p>Analyze your spoken answers</p>
+                <span class="coming-soon">
+                    🚧 Coming Soon
+                </span>
+            </div>
+
+            <div class="card video">
+
+                <i class="fa-solid fa-video"></i>
+
+                <h3>Video Analysis</h3>
+
+                <p>Analyze face & body language</p>
+                <span class="coming-soon">
+                    🚧 Coming Soon
+                </span>
+            </div>
+
+        </section>
+        <!-- Upload Section -->
+
+<section class="upload-section">
+
+    <div class="upload-header">
+
+        <div>
+            <h2>Resume Analysis</h2>
+            <p>Upload your resume and job description to start AI analysis.</p>
+        </div>
+
+        <button class="sample-btn">
+            <i class="fa-solid fa-file"></i>
+            Sample JD
+        </button>
+
+    </div>
+
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+
+        <div class="upload-grid">
+
+            <!-- Resume Upload -->
+
+            <div class="upload-card">
+
+                <label>Upload Resume</label>
+
+                <label for="resume" class="drop-zone">
+
+                    <input
+                        type="file"
+                        id="resume"
+                        name="resume"
+                        accept=".pdf,.doc,.docx"
+                        required
+                    >
+
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                    <h3>Drop Resume Here
+                        or Click to Upload</h3>
+
+                    <p>PDF / DOCX</p>
+
+
+                
+
+                </label>
+
+            <!-- Job Description -->
+
+            <div class="upload-card">
+
+                <label>Job Description</label>
+
+                <textarea
+                    name="job_description"
+                    placeholder="Paste Job Description here..."
+                ></textarea>
+
+            </div>
+
+        </div>
+
+        <button type="submit" class="analyze-btn" id="analyzeBtn">
+
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+            Analyze Resume
+
+        </button>
+
+    </form>
+
+</section>
+<section class="analytics">
+
+<div class="score-card">
+
+<h2>AI Resume Score</h2>
+
+<div class="progress">
+
+<p>ATS Score - 92%</p>
+
+<div class="progress-bar">
+
+<div class="progress-fill" style="width:92%"></div>
+
+</div>
+
+</div>
+
+<div class="progress">
+
+<p>Communication - 85%</p>
+
+<div class="progress-bar">
+
+<div class="progress-fill" style="width:85%"></div>
+
+</div>
+
+</div>
+
+<div class="progress">
+
+<p>Technical Skills - 90%</p>
+
+<div class="progress-bar">
+
+<div class="progress-fill" style="width:90%"></div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="side-card">
+
+<h2>AI Suggestions</h2>
+
+<ul>
+
+<li>✅ Add more Projects</li>
+
+<li>✅ Improve Resume Keywords</li>
+
+<li>✅ Add GitHub Link</li>
+
+<li>✅ Include Certifications</li>
+
+</ul>
+
+</div>
+
+</section>
+<footer class="footer">
+    © 2026 GANERS | AI Interview Analyzer | ThinkQbator Prototype
+</footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>

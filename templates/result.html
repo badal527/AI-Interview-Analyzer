@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Interview Analyzer</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/result.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<div class="header">
+
+<h1>🤖 AI Interview Analyzer</h1>
+
+<p>Resume Analysis Completed Successfully</p>
+
+</div>
+
+<div class="score-box">
+
+<div class="circle">
+
+{{score}}%
+
+</div>
+
+<h2>{{level}}</h2>
+
+</div>
+
+<div class="stats">
+
+<div class="stat">
+
+<h3>ATS Score</h3>
+
+<p>{{score}}%</p>
+
+</div>
+
+<div class="stat">
+
+<h3>AI Status</h3>
+
+<p>Completed</p>
+
+</div>
+
+<div class="stat">
+
+<h3>Resume</h3>
+
+<p>Analyzed</p>
+
+</div>
+
+</div>
+
+<h2>💡 AI Feedback</h2>
+
+<div class="feedback">
+
+{{feedback}}
+
+</div>
+
+<h2>🎤 Interview Questions</h2>
+
+<div class="questions">
+
+{% for q in questions %}
+
+<div class="question">
+
+<span>{{loop.index}}</span>
+
+<p>{{q}}</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<div class="buttons">
+
+<a href="/download" class="download">
+
+<i class="fa-solid fa-download"></i>
+
+Download Report
+
+</a>
+
+<a href="/dashboard" class="back">
+
+Analyze Again
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

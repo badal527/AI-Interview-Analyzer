@@ -1,0 +1,16 @@
+body{
+    background:#eef2ff;
+}
+
+.card{
+    border-radius:20px;
+}
+
+h2{
+    font-weight:bold;
+}
+
+.btn-primary{
+    font-size:18px;
+    padding:12px;
+}
